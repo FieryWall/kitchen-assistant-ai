@@ -1,0 +1,9 @@
+{
+    "name": "flip_steak",
+    "description": "Physical flip action",
+    "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+    }
+}

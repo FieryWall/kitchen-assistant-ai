@@ -1,0 +1,15 @@
+{
+    "name": "heat_control",
+    "description": "Stove control",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "level": {
+                "type": "string",
+                "enum": ["off", "low", "medium", "high"],
+                "description": "Levels of heat"
+            }
+        },
+        "required": ["level"]
+    }
+}

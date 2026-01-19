@@ -1,0 +1,14 @@
+{
+    "name": "timer_set",
+    "description": "Kitchen countdown timer",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "minutes": {
+                "type": "integer",
+                "description": "Duration of the timer in minutes for current cooking step"
+            }
+        },
+        "required": ["minutes"]
+    }
+}

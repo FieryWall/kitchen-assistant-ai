@@ -1,0 +1,74 @@
+{
+    "name": "cooking_profile_set",
+    "description": "Generates a structured cooking profile for meat (like steak) or other dishes, specifying cut, thickness, target temperature, and heat application phases.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "dish_name": {
+                "type": "string",
+                "description": "The specific item or dish being cooked (e.g., 'steak', 'chicken breast', 'pork chop')."
+            },
+            "steak": {
+                "type": "object",
+                "description": "Parameters specific to cooking a steak or large meat cut.",
+                "properties": {
+                    "cut": {
+                        "type": "string",
+                        "description": "The specific cut of meat (e.g. 'hanger', 't-bone', 'porterhouse').",
+                        "enum": ["hanger", "t-bone", "porterhouse", "skirt", "flank", "tri-tip", "rump", "tenderloin", "strip", "sirloin", "flat-iron"]
+                    },
+                    "thickness": {
+                        "type": "number",
+                        "description": "The thickness of the cut in inches (e.g., 1.5).",
+                        "minimum": 0.5
+                    },
+                    "doneness": {
+                        "type": "string",
+                        "description": "The desired level of doneness.",
+                        "enum": ["rare", "medium-rare", "medium", "medium-well", "well-done"]
+                    }
+                },
+                "required": ["cut", "thickness", "doneness"]
+            },
+            "temperature": {
+                "type": "object",
+                "description": "Target internal temperature and resting/holding requirements.",
+                "properties": {
+                    "target": {
+                        "type": "integer",
+                        "description": "The target internal temperature in degrees Fahrenheit (e.g., 130).",
+                        "minimum": 110,
+                        "maximum": 212
+                    },
+                    "hold_duration": {
+                        "type": "integer",
+                        "description": "The duration (in minutes) to hold the internal temperature or rest the meat.",
+                        "minimum": 0
+                    }
+                },
+                "required": ["hold_duration", "target"]
+            },
+            "heat_phases": {
+                "type": "array",
+                "description": "A sequence of heating steps to achieve the profile (e.g., searing, baking, resting).",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "level": {
+                            "type": "string",
+                            "description": "The heat intensity.",
+                            "enum": ["off", "low", "medium", "high", "sear", "rest"]
+                        },
+                        "duration": {
+                            "type": "number",
+                            "description": "The duration of this phase in minutes.",
+                            "minimum": 0
+                        }
+                    },
+                    "required": ["level", "duration"]
+                }
+            }
+        },
+        "required": ["dish_name", "steak", "temperature", "heat_phases"]
+    }
+}

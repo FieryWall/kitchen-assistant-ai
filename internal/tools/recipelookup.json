@@ -1,0 +1,19 @@
+{
+    "name": "recipe_lookup",
+    "description": "Recipe database query",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "dish": {
+                "type": ["string", "null"],
+                "description": "Name of the dish to look up"
+            },
+            "doneness": {
+                "type": "string",
+                "enum": ["rare", "medium-rare", "medium", "medium-well", "well-done"],
+                "description": "Steak doneness level"
+            }
+        },
+        "required": ["dish", "doneness"]
+    }
+}

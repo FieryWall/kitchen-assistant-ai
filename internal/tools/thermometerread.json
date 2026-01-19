@@ -1,0 +1,9 @@
+{
+    "name": "thermometer_read",
+    "description": "Read current steak temperature",
+    "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+    }
+}
